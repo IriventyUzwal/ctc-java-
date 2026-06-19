@@ -1,0 +1,331 @@
+/*
+
+
+//1st
+
+import java.util.Scanner; 
+ 
+public class ChocolateFactory { 
+    public static void moveZerosToEnd(int n, int[] arr) { 
+        int nonZeroPos = 0; 
+         
+        // Shift non-zero elements forward 
+        for (int i = 0; i < n; i++) { 
+            if (arr[i] != 0) { 
+                arr[nonZeroPos] = arr[i]; 
+                nonZeroPos++; 
+            } 
+        } 
+         
+        // Fill the rest of the array with zeros 
+        while (nonZeroPos < n) { 
+            arr[nonZeroPos] = 0; 
+            nonZeroPos++; 
+        } 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.util.Scanner.class.cast(System.in)); 
+        if (sc.hasNextInt()) { 
+            int n = sc.nextInt(); 
+            int[] arr = new int[n]; 
+            for (int i = 0; i < n; i++) { 
+                arr[i] = sc.nextInt(); 
+            } 
+             
+            moveZerosToEnd(n, arr); 
+             
+            // Print output without spaces as per the requirement 
+            for (int val : arr) { 
+                System.out.print(val); 
+            } 
+            System.out.println(); 
+        } 
+        sc.close(); 
+    } 
+}
+
+//2nd
+
+import java.util.Scanner; 
+ 
+public class TogglingBits { 
+    public static int toggleBits(int n) { 
+        if (n == 0) return 1; 
+         
+        // Find the number of bits in the binary representation of n 
+        int numBits = (int)(Math.log(n) / Math.log(2)) + 1; 
+         
+        // Create a mask with all bits set to 1 of the same length 
+        int mask = (1 << numBits) - 1; 
+         
+        // XOR to flip bits 
+        return n ^ mask; 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        if (sc.hasNextInt()) { 
+            int n = sc.nextInt(); 
+            System.out.println(toggleBits(n)); 
+        } 
+        sc.close(); 
+    } 
+}
+
+//3rd
+
+import java.util.Scanner; 
+import java.util.HashMap; 
+ 
+public class CountSundays { 
+    public static int getSundayCount(String startDay, int totalDays) { 
+        HashMap<String, Integer> daysMap = new HashMap<>(); 
+        daysMap.put("mon", 0); daysMap.put("tue", 1); daysMap.put("wed", 2); 
+        daysMap.put("thu", 3); daysMap.put("fri", 4); daysMap.put("sat", 5); 
+        daysMap.put("sun", 6); 
+         
+        int startIdx = daysMap.get(startDay.toLowerCase().substring(0, 3)); 
+        int daysToFirstSunday = (startIdx == 6) ? 0 : (6 - startIdx); 
+         
+        if (totalDays <= daysToFirstSunday) { 
+            return (startIdx == 6 && totalDays > 0) ? 1 : 0; 
+        } 
+         
+        int remainingDays = totalDays - daysToFirstSunday; 
+        int sundays = 1 + (remainingDays / 7); 
+         
+        if (startIdx == 6) { 
+            sundays = totalDays / 7; 
+        } 
+         
+        return sundays; 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        if (sc.hasNext()) { 
+            String startDay = sc.next(); 
+            int totalDays = sc.nextInt(); 
+            System.out.println(getSundayCount(startDay, totalDays)); 
+        } 
+        sc.close(); 
+    } 
+} 
+
+4th 
+
+import java.util.Scanner; 
+ 
+public class RiskSeverity { 
+    public static void sortRisk(int n, int[] arr) { 
+        int low = 0, mid = 0, high = n - 1; 
+         
+        while (mid <= high) { 
+            if (arr[mid] == 0) { 
+                int temp = arr[low]; 
+                arr[low] = arr[mid]; 
+                arr[mid] = temp; 
+                low++; 
+                mid++; 
+            } else if (arr[mid] == 1) { 
+                mid++; 
+            } else { // arr[mid] == 2 
+                int temp = arr[high]; 
+                arr[high] = arr[mid]; 
+                arr[mid] = temp; 
+                high--; 
+            } 
+        } 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        if (sc.hasNextInt()) { 
+            int n = sc.nextInt(); 
+            int[] arr = new int[n]; 
+            for (int i = 0; i < n; i++) { 
+                arr[i] = sc.nextInt(); 
+            } 
+             
+            sortRisk(n, arr); 
+             
+            for (int val : arr) { 
+                System.out.print(val); 
+            } 
+            System.out.println(); 
+        } 
+        sc.close(); 
+    } 
+} 
+
+//5th
+
+import java.util.Scanner; 
+ 
+public class PriorElements { 
+    public static int countPrior(int n, int[] arr) { 
+        if (n == 0) return 0; 
+         
+        int count = 1; // First element is always included 
+        int maxSoFar = arr[0]; 
+         
+        for (int i = 1; i < n; i++) { 
+            if (arr[i] > maxSoFar) { 
+                count++; 
+                maxSoFar = arr[i]; 
+            } 
+        } 
+        return count; 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        if (sc.hasNextInt()) { 
+            int n = sc.nextInt(); 
+            int[] arr = new int[n]; 
+            for (int i = 0; i < n; i++) { 
+                arr[i] = sc.nextInt(); 
+            } 
+            System.out.println(countPrior(n, arr)); 
+        } 
+        sc.close(); 
+    } 
+}
+
+//6th
+
+
+import java.util.Scanner; 
+ 
+public class PricingFormat { 
+    public static int getProductOfDigits(String nStr) { 
+        int product = 1; 
+        for (int i = 0; i < nStr.length(); i++) { 
+            product *= (nStr.charAt(i) - '0'); 
+        } 
+        return product; 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        if (sc.hasNext()) { 
+            String nStr = sc.next(); 
+            System.out.println(getProductOfDigits(nStr)); 
+        } 
+        sc.close(); 
+    } 
+}
+
+
+//7th
+
+
+import java.util.Scanner; 
+ 
+public class CollectionOfCurtains { 
+    public static int maxAquaCurtains(String str, int l) { 
+        int maxA = 0; 
+        int n = str.length(); 
+         
+        for (int i = 0; i < n; i += l) { 
+            int currentA = 0; 
+            // Handle chunks up to length L or end of string 
+            for (int j = i; j < i + l && j < n; j++) { 
+                if (str.charAt(j) == 'a') { 
+                    currentA++; 
+                } 
+            } 
+            if (currentA > maxA) { 
+                maxA = currentA; 
+            } 
+        } 
+        return maxA; 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        if (sc.hasNext()) { 
+            String str = sc.next(); 
+            int l = sc.nextInt(); 
+            System.out.println(maxAquaCurtains(str, l)); 
+        } 
+        sc.close(); 
+    } 
+}
+
+//8th
+
+
+import java.util.Scanner; 
+ 
+public class TableConference { 
+    public static long calculateWays(int n) { 
+        if (n < 2) return 0; 
+         
+        // Calculate (n-2)! 
+        long factorial = 1; 
+        for (int i = 1; i <= n - 2; i++) { 
+            factorial *= i; 
+        } 
+         
+        // Multiply by 2! (ways the 2 entities can arrange among themselves) 
+        return factorial * 2; 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        if (sc.hasNextInt()) { 
+            int n = sc.nextInt(); 
+            System.out.println(calculateWays(n)); 
+        } 
+        sc.close(); 
+    } 
+}
+
+
+//9th
+
+
+import java.util.Scanner; 
+ 
+public class MysteriousMethod { 
+    public static int getMysteriousDigit(long n, int r) { 
+        if (r == 0) return 0; 
+         
+        // Step 1: Sum the digits of N 
+        long sumOfDigits = 0; 
+        while (n > 0) { 
+            sumOfDigits += n % 10; 
+            n /= 10; 
+        } 
+         
+        // Step 2: Perform the action R times (multiply sum by R) 
+        long totalVal = sumOfDigits * r; 
+         
+        // Step 3: Continuously sum digits until a single digit remains 
+        while (totalVal >= 10) { 
+            long tempSum = 0; 
+            while (totalVal > 0) { 
+                tempSum += totalVal % 10; 
+                totalVal /= 10; 
+            } 
+            totalVal = tempSum; 
+        } 
+         
+        return (int) totalVal; 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+        if (sc.hasNextLong()) { 
+            long n = sc.nextLong(); 
+            int r = sc.nextInt(); 
+            System.out.println(getMysteriousDigit(n, r)); 
+        } 
+        sc.close(); 
+    } 
+} 
+
+
+ */

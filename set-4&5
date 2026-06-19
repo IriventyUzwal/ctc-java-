@@ -1,0 +1,171 @@
+/* //  set(4)  1st
+
+import java.util.Scanner; 
+public class DelhiPollution {    
+public static void main(String[] args) {        
+Scanner sc = new Scanner(System.in);        
+int n = sc.nextInt();       
+ int[] a = new int[n];        
+for (int i = 0; i < n; i++) a[i] = sc.nextInt();        
+int d = sc.nextInt();        
+int x = sc.nextInt();        
+sc.close();      
+  int fine = 0;
+        boolean isEvenDate = (d % 2 == 0);    
+    for (int digit : a) {     
+       boolean isEvenVehicle = (digit % 2 == 0);    
+        // Violation: parity of vehicle digit != parity of date        
+    if (isEvenDate && !isEvenVehicle) fine += x;       
+     else if (!isEvenDate && isEvenVehicle) fine += x;      
+  }        
+System.out.println(fine);    
+} 
+}
+
+
+//2nd
+
+import java.util.Scanner; 
+import java.util.HashSet;
+ public class AyushStringTransformation { 
+   public static void main(String[] args) { 
+       Scanner sc = new Scanner(System.in);       
+ int n = sc.nextInt();  
+      String a = sc.next();     
+   String b = sc.next();     
+   sc.close();  
+      // Check impossibility: A[i] < B[i] means we can never increase a char  
+      for (int i = 0; i < n; i++) {       
+     if (a.charAt(i) < b.charAt(i)) {     
+           System.out.println(-1);       
+         return;      
+      } 
+       } 
+       // Count distinct target chars where a change is needed        
+HashSet<Character> ops = new HashSet<>();      
+  for (int i = 0; i < n; i++) {        
+    if (a.charAt(i) != b.charAt(i)) {             
+   ops.add(b.charAt(i));          
+  }      
+  }     
+   System.out.println(ops.size());  
+  }   
+} 
+
+//3rd 
+import java.util.Scanner; 
+public class JacksDrumGame {    
+public static long gcd(long a, long b) {  
+      return b == 0 ? a : gcd(b, a % b); 
+   }   
+ static long lcm(long a, long b) {  
+      return a / gcd(a, b) * b;
+    } 
+   public static void main(String[] args) {  
+      Scanner sc = new Scanner(System.in); 
+       int n = sc.nextInt();    
+    int[] board = new int[n + 1]; // 1-indexed     
+   for (int i = 1; i <= n; i++) board[i] = sc.nextInt();     
+   sc.close();   
+     boolean[] visited = new boolean[n + 1];    
+    long result = 1;  
+      for (int i = 1; i <= n; i++) {     
+       if (!visited[i]) {     
+           int cycleLen = 0;        
+        int cur = i;     
+           while (!visited[cur]) {    
+                visited[cur] = true;     
+               cur = board[cur];       
+             cycleLen++;        
+        }          
+      result = lcm(result, cycleLen);    
+        }   
+     }   
+     System.out.println(result); 
+   }
+}
+
+// set(5)1st
+
+import java.util.Scanner;
+ public class VerbalKhoKho {  
+  public static void main(String[] args) {     
+   Scanner sc = new Scanner(System.in); 
+       int n = sc.nextInt();
+        int[] d = new int[n];  
+      for (int i = 0; i < n; i++) d[i] = sc.nextInt(); 
+       sc.close();      
+  // The last person's digit is the "final answer"        
+int correct = d[n - 1];    
+    int count = 0;      
+  // Check all friends except the last one       
+ // Those who differ from the last person misunderstood/misacted      
+  for (int i = 0; i < n - 1; i++) {        
+    if (d[i] != correct) count++;    
+    }        
+System.out.println(count); 
+   }
+ }
+
+
+ //2nd
+
+ import java.util.Scanner; 
+public class GoldenHouse {    
+public static void main(String[] args) {     
+   Scanner sc = new Scanner(System.in);        
+int n = sc.nextInt();   
+     long k = sc.nextLong();    
+    long[] coins = new long[n];  
+      for (int i = 0; i < n; i++) coins[i] = sc.nextLong();  
+      sc.close();
+        int left = 0;     
+   long sum = 0;      
+  for (int right = 0; right < n; right++) {      
+      sum += coins[right];  
+          while (sum > k && left <= right) {     
+       }               
+ sum -= coins[left];  
+              left++;          
+  if (sum == k) {        
+        // Output 1-indexed room numbers         
+       System.out.println((left + 1) + " " + (right + 1));    
+            return;    
+        }   
+     }
+        // Problem guarantees at least one solution exists   
+ } 
+}
+
+
+//3rd
+
+import java.util.Scanner;
+ public class HorseRiding {    
+public static void main(String[] args) {   
+     Scanner sc = new Scanner(System.in);   
+     int n = sc.nextInt();   
+     long k = sc.nextLong();    
+    long[] price = new long[n];   
+     for (int i = 0; i < n; i++) price[i] = sc.nextLong();   
+     sc.close();   
+     int left = 0, maxLen = 0;       
+ long sum = 0;   
+     for (int right = 0; right < n; right++) {    
+        sum += price[right];    
+        // Shrink window until sum < k          
+  while (sum >= k && left <= right) {
+  sum -= price[left];     
+           left++;      
+      }      
+      // Now sum < k; window is [left, right]         
+   maxLen = Math.max(maxLen, right - left + 1); 
+       }
+        System.out.println(maxLen);
+    }
+ }
+
+
+ */
+
+
